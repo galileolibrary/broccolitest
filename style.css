@@ -418,9 +418,10 @@ footer {
 .song-frame iframe, .song-frame #songPlayer { width: 100%; height: 100%; border: 0; display: block; }
 .song-empty { color: var(--white); font-family: "Chewy", cursive; font-size: 1.4rem; text-align: center; padding: 40% 12px 0; margin: 0; }
 
-/* ---------- Broccoli-tube: tall screens for Shorts ---------- */
-#videoList { align-items: start; }
-.tv-screen.tall { aspect-ratio: 9 / 16; max-width: 300px; margin: 0 auto; }
+/* ---------- Broccoli-tube: one big video per row ---------- */
+#videoList { grid-template-columns: 1fr; max-width: 960px; margin: 0 auto; gap: 36px; }
+.tv.short { width: 100%; max-width: 440px; margin: 0 auto; }   /* Shorts: a tall TV in the middle */
+.tv-screen.tall { aspect-ratio: 9 / 16; }
 
 /* ============================================================
    RECIPES PAGE

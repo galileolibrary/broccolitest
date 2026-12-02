@@ -52,7 +52,7 @@
       const embed = youtubeEmbedLink(video.youtube);
       const isShort = /shorts\//.test(video.youtube);   // Shorts are tall, so they get a tall screen
       const tv = document.createElement("div");
-      tv.className = "tv";
+      tv.className = "tv" + (isShort ? " short" : "");
       tv.innerHTML =
         '<div class="tv-screen' + (isShort ? ' tall' : '') + '">' +
           (embed
