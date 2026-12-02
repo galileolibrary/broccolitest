@@ -21,8 +21,9 @@
       <a href="games.html">🎮 Games</a>
       <a href="broccolitube.html" class="active">📺 Broccoli-tube</a>
       <a href="photobooth.html">📸 Photo Booth</a>
+      <a href="recipes.html">🍳 Recipes</a>
     </nav>
-    <div class="ticker"><span>📺 BROCCOLI-TUBE ✦ VIDEOS BY US, FOR YOU ✦ MORE COMING SOON 🥦</span></div>
+    <div class="ticker"><span>📺 BROCCOLI-TUBE ✦ VIDEOS BY US, FOR YOU 🥦</span></div>
     <br>
 
     <div class="window pink">
@@ -49,10 +50,11 @@
 
     VIDEOS.forEach(function (video) {
       const embed = youtubeEmbedLink(video.youtube);
+      const isShort = /shorts\//.test(video.youtube);   // Shorts are tall, so they get a tall screen
       const tv = document.createElement("div");
       tv.className = "tv";
       tv.innerHTML =
-        '<div class="tv-screen">' +
+        '<div class="tv-screen' + (isShort ? ' tall' : '') + '">' +
           (embed
             ? '<iframe src="' + embed + '" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>'
             : '<div class="static">📡 Coming soon!</div>') +

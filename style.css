@@ -402,3 +402,64 @@ footer {
 .hidden { display: none !important; }
 #resultImg { width: 100%; border-radius: 8px; display: block; }
 .note { font-size: .95rem; text-align: center; margin-top: 12px; }
+
+/* ---------- theme song (home page) ---------- */
+.hero { align-items: start; }
+.song-frame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #222;
+}
+.song-frame iframe, .song-frame #songPlayer { width: 100%; height: 100%; border: 0; display: block; }
+.song-empty { color: var(--white); font-family: "Chewy", cursive; font-size: 1.4rem; text-align: center; padding: 40% 12px 0; margin: 0; }
+
+/* ---------- Broccoli-tube: tall screens for Shorts ---------- */
+#videoList { align-items: start; }
+.tv-screen.tall { aspect-ratio: 9 / 16; max-width: 300px; margin: 0 auto; }
+
+/* ============================================================
+   RECIPES PAGE
+   ============================================================ */
+.finder-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 14px; }
+.chip {
+  font: 800 1rem "Nunito", sans-serif; cursor: pointer;
+  background: var(--white); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px;
+  padding: 8px 14px; box-shadow: 3px 3px 0 var(--ink);
+}
+.chip:hover { background: var(--pink-light); }
+.chip.on { background: var(--pink); color: var(--white); }
+.search-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.search-row input {
+  font: 700 1.1rem "Nunito", sans-serif; padding: 10px 16px; min-width: 260px;
+  border: 3px solid var(--ink); border-radius: 999px; outline: none;
+}
+.search-row input:focus { box-shadow: 0 0 0 4px var(--lime); }
+.result-head { text-align: center; font-weight: 800; font-size: 1.15rem; margin: 6px 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.card {
+  cursor: pointer; text-align: center; background: var(--white);
+  border: 3px solid var(--ink); border-radius: 14px; padding: 14px 10px; box-shadow: 4px 4px 0 var(--lime-dark);
+}
+.card:hover { transform: rotate(-1deg) scale(1.03); box-shadow: 6px 6px 0 var(--pink); }
+.card .em { font-size: 2.6rem; display: block; }
+.card b { display: block; font-size: 1.05rem; margin: 6px 0 4px; }
+.card small { font-weight: 700; color: var(--lime-dark); }
+.more-row { text-align: center; margin: 18px 0 4px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* recipe pop-up */
+#recipeBox {
+  position: fixed; inset: 0; z-index: 50; display: none; overflow-y: auto;
+  background: rgba(29, 59, 16, .55); padding: 30px 12px;
+}
+#recipeBox.show { display: block; }
+#recipeBox .window { max-width: 640px; margin: 0 auto; }
+#recipeBox h2 { color: var(--pink); font-size: 2rem; margin-bottom: 2px; }
+#recipeBox .meta { font-weight: 800; color: var(--lime-dark); margin: 0 0 12px; }
+#recipeBox h3 { margin: 14px 0 6px; }
+#recipeBox li { margin-bottom: 6px; }
+.close-x { background: none; border: none; font-size: 1.4rem; cursor: pointer; font-weight: 900; }

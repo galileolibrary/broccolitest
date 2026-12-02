@@ -3,15 +3,15 @@
    ============================================================ */
 
 const SITE = {
-  // The name shown at the top of every page
-  name: "iLoveBroccoli.com",
+  // The name of the site
+  name: "iLoveBroccoli",
 
   // The web address printed on every photo booth picture
-  url: "ilovebroccoli.com",
+  url: "tinyurl.com/ilovebroccoli",
 
   // THEME SONG
-  // On Spotify: find the song → click "•••" → Share → "Copy Song Link"
-  // Paste it between the quotes below. Leave it empty "" for no song.
-  // Example: "https://open.spotify.com/track/XXXXXXXXXXXXXXXXXXXXXX"
-  spotifySongLink: "https://open.spotify.com/track/0O5fLzF9V8FCe0QXAi04ov?si=d57a4a80968942f1",
+  // Paste a YouTube link (a Short or a normal video) between the quotes.
+  // It plays when someone clicks "CLICK TO ENTER!" on the home page.
+  // Leave it empty "" for no song.
+  songLink: "https://www.youtube.com/shorts/rNYqnK8qaYE",
 };

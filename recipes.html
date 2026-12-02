@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes | tinyurl.com/ilovebroccoli 🥦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <a class="logo" href="index.html">iLoveBroccoli</a>
+      <span><span class="sparkle">✦</span> <b>the greenest site on the web</b> <span class="sparkle">✦</span></span>
+    </header>
+    <nav class="tabs">
+      <a href="index.html">🏠 Home</a>
+      <a href="games.html">🎮 Games</a>
+      <a href="broccolitube.html">📺 Broccoli-tube</a>
+      <a href="photobooth.html">📸 Photo Booth</a>
+      <a href="recipes.html" class="active">🍳 Recipes</a>
+    </nav>
+    <div class="ticker"><span>🍳 BROCCOLI RECIPE FINDER ✦ PICK AN INGREDIENT ✦ 50 RECIPES AND COUNTING 🥦</span></div>
+    <br>
+
+    <div class="window pink">
+      <div class="window-bar">recipe_finder.exe <span class="dots"></span></div>
+      <div class="window-body center">
+        <h1 style="color:var(--pink); margin-bottom: 4px">🍳 Broccoli Recipe Finder</h1>
+        <p style="margin-top:0"><b>What else do you have in the kitchen?</b> Pick one, or type it in!</p>
+        <div class="finder-bar" id="chips"></div>
+        <div class="search-row">
+          <input id="searchBox" type="text" placeholder="Type an ingredient… (like garlic)">
+          <button class="btn" id="searchBtn">🔍 Find</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="result-head" id="resultHead"></p>
+    <div class="cards" id="cards"></div>
+    <div class="more-row">
+      <button class="btn white hidden" id="shuffleBtn">🔀 Show me different ones</button>
+      <a class="btn pink" id="allrecipesBtn" target="_blank" rel="noopener">See more on Allrecipes →</a>
+    </div>
+
+    <footer>made with 💚 and 🥦 by students &nbsp;|&nbsp; tinyurl.com/ilovebroccoli</footer>
+  </div>
+
+  <!-- RECIPE POP-UP -->
+  <div id="recipeBox">
+    <div class="window">
+      <div class="window-bar"><span id="rbTitleBar">recipe.txt</span> <button class="close-x" id="closeBtn">✕</button></div>
+      <div class="window-body">
+        <h2 id="rbName"></h2>
+        <p class="meta" id="rbMeta"></p>
+        <h3>🛒 Ingredients</h3>
+        <ul id="rbIngredients"></ul>
+        <h3>👩‍🍳 Steps</h3>
+        <ol id="rbSteps"></ol>
+        <p class="center"><button class="btn" id="closeBtn2">← Back to recipes</button></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="recipes.js"></script>
+  <script>
+
+  /* The ingredient buttons: tag in recipes.js → button label → what to search on Allrecipes */
+  const BUTTONS = [
+    { tag: "chicken", label: "🍗 Chicken", search: "chicken" },
+    { tag: "beef", label: "🥩 Ground beef", search: "ground beef" },
+    { tag: "tofu", label: "🧈 Tofu", search: "tofu" },
+    { tag: "shrimp", label: "🍤 Shrimp", search: "shrimp" },
+    { tag: "eggs", label: "🥚 Eggs", search: "eggs" },
+    { tag: "cheese", label: "🧀 Cheese", search: "cheese" },
+    { tag: "carrots", label: "🥕 Carrots", search: "carrots" },
+    { tag: "pasta", label: "🍝 Pasta", search: "pasta" },
+    { tag: "rice", label: "🍚 Rice", search: "rice" },
+    { tag: "mushrooms", label: "🍄 Mushrooms", search: "mushrooms" },
+  ];
+  const MAX_SHOWN = 10;
+  const $ = (id) => document.getElementById(id);
+  let matches = [];
+  let current = null;
+
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  /* Find recipes for a button or a typed word */
+  function find(query) {
+    const button = BUTTONS.find((b) => b.tag === query.tag);
+    let word, label;
+    if (button) {
+      matches = RECIPES.filter((r) => r.tags.includes(button.tag));
+      word = button.search; label = button.label;
+    } else {
+      word = query.text.trim().toLowerCase();
+      if (!word) return;
+      matches = RECIPES.filter((r) =>
+        (r.name + " " + r.ingredients.join(" ") + " " + r.tags.join(" ")).toLowerCase().includes(word));
+      label = "“" + query.text.trim() + "”";
+    }
+    current = { word: word, label: label };
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", button && c.dataset.tag === button.tag));
+    $("allrecipesBtn").href = "https://www.allrecipes.com/search?q=" + encodeURIComponent("broccoli " + word);
+    show(shuffle(matches));
+  }
+
+  function show(list) {
+    const shown = list.slice(0, MAX_SHOWN);
+    $("resultHead").textContent = matches.length
+      ? "🥦 + " + current.label + ": here are " + shown.length + " recipe" + (shown.length === 1 ? "" : "s") + "!"
+      : "😢 None of our recipes use " + current.label + " yet. Try Allrecipes below!";
+    $("shuffleBtn").classList.toggle("hidden", matches.length <= MAX_SHOWN);
+    const box = $("cards");
+    box.innerHTML = "";
+    shown.forEach((r) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = '<span class="em"></span><b></b><small></small>';
+      card.querySelector(".em").textContent = r.emoji;
+      card.querySelector("b").textContent = r.name;
+      card.querySelector("small").textContent = "⏱ " + r.time + " · serves " + r.serves;
+      card.onclick = () => openRecipe(r);
+      box.appendChild(card);
+    });
+  }
+
+  function openRecipe(r) {
+    $("rbName").textContent = r.emoji + " " + r.name;
+    $("rbMeta").textContent = "⏱ " + r.time + "  ·  🍽 serves " + r.serves;
+    $("rbIngredients").innerHTML = "";
+    r.ingredients.forEach((i) => { const li = document.createElement("li"); li.textContent = i; $("rbIngredients").appendChild(li); });
+    $("rbSteps").innerHTML = "";
+    r.steps.forEach((s) => { const li = document.createElement("li"); li.textContent = s; $("rbSteps").appendChild(li); });
+    $("recipeBox").classList.add("show");
+    $("recipeBox").scrollTop = 0;
+  }
+  function closeRecipe() { $("recipeBox").classList.remove("show"); }
+
+  /* Set up the buttons */
+  BUTTONS.forEach((b) => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.dataset.tag = b.tag;
+    chip.textContent = b.label;
+    chip.onclick = () => find({ tag: b.tag });
+    $("chips").appendChild(chip);
+  });
+  $("searchBtn").onclick = () => find({ text: $("searchBox").value });
+  $("searchBox").addEventListener("keydown", (e) => { if (e.key === "Enter") find({ text: $("searchBox").value }); });
+  $("shuffleBtn").onclick = () => show(shuffle(matches));
+  $("closeBtn").onclick = closeRecipe;
+  $("closeBtn2").onclick = closeRecipe;
+  $("recipeBox").onclick = (e) => { if (e.target.id === "recipeBox") closeRecipe(); };
+
+  /* Start by showing a random mix of 10 */
+  matches = RECIPES;
+  current = { word: "", label: "anything" };
+  $("allrecipesBtn").href = "https://www.allrecipes.com/search?q=broccoli";
+  show(shuffle(RECIPES));
+  $("resultHead").textContent = "🥦 Here are 10 random broccoli recipes. Pick an ingredient above to narrow it down!";
+</script>
+</body>
+</html>

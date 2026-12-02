@@ -1,26 +1,26 @@
 /* ============================================================
    BROCCOLI-TUBE VIDEOS
    ------------------------------------------------------------
-   1. Upload your video to YouTube (Unlisted is fine).
-   2. Copy the video's link, e.g. https://www.youtube.com/watch?v=abc123
-   3. Paste it into a "youtube" spot below and give it a title.
-   Empty "" spots show a "coming soon" TV.
+   Paste any YouTube link: normal videos, Shorts, or videos on
+   other channels. Shorts automatically get a tall TV screen.
+   Empty "" links show a "coming soon" TV.
+   To add a video, copy one { ... }, block and edit it.
    ============================================================ */
 
 const VIDEOS = [
   {
-    title: "Our Funny Broccoli Video",
-    description: "Coming soon...",
-    youtube: "",
+    title: "We Asked Galileo About Broccoli...",
+    description: "Our big broccoli interview. It went AMAZING.",
+    youtube: "https://www.youtube.com/watch?v=F1ehl_WbYoA",
   },
   {
-    title: "Peer Interview: Do You Like Broccoli?",
-    description: "We asked students the big question.",
-    youtube: "",
+    title: "Broccoli Short",
+    description: "A quick one from our channel.",
+    youtube: "https://www.youtube.com/shorts/VeXlLmX4Y7o",
   },
   {
-    title: "Teacher Interview",
-    description: "A teacher's honest broccoli opinions.",
-    youtube: "",
+    title: "Bonus: A Turtle Eating Broccoli 🐢",
+    description: "Even turtles love broccoli. (From the Animal ASMR channel.)",
+    youtube: "https://www.youtube.com/watch?v=6CPIa8J5yq8",
   },
 ];
